@@ -913,7 +913,7 @@
       document.getElementById('resume-cv-btn').addEventListener('click', () => {
         const isHosted = window.location.protocol === 'http:' || window.location.protocol === 'https:';
         if (isHosted) {
-          const pdfUrl = new URL('Resume.pdf', window.location.href).href;
+          const pdfUrl = new URL(`Resume.pdf?t=${Date.now()}`, window.location.href).href;
           window.open(pdfUrl, '_blank', 'noopener,noreferrer');
         } else {
           showToast('Resume.pdf opens automatically when hosted on GitHub — printing summary');
